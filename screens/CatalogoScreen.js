@@ -144,7 +144,8 @@ const produtos = [
       { img: produtoImagens["Placa de Muro Reta"], nome: 'Reta' },
       { img: produtoImagens["Placa de Muro Casinha"], nome: 'Casinha' }
     ]
-  }
+  },
+  
 ];
 
 // Componente de imagem do produto
