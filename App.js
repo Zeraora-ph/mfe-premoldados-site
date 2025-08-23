@@ -1,3 +1,4 @@
+import './global-card-hover.css';
 import './global.css';
 import '@fontsource/sora/300.css';
 import '@fontsource/sora/400.css';
