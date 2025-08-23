@@ -1,3 +1,6 @@
+import '@fontsource/sora/300.css';
+import '@fontsource/sora/400.css';
+import '@fontsource/sora/700.css';
 import React, { useState } from 'react';
 import { View, Text, Platform } from 'react-native';
 
