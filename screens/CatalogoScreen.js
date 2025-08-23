@@ -13,7 +13,7 @@ const blocoVedacaoVariantes = [
   { img: require('../assets/images/produtos/Bloco 19.png'), medida: '19x19x39cm' },
 ];
 import { View, Text, ScrollView, TouchableOpacity, Modal, Dimensions } from 'react-native';
-import '../../mfe-premoldados-site/global-card-hover.css';
+// ...existing code...
 import Footer from '../components/Footer';
 import { Image } from 'react-native';
 
