@@ -1,40 +1,34 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, Linking } from 'react-native';
-import { motion } from 'framer-motion';
-import { useNavigation } from '@react-navigation/native';
-
-const MotionView = motion(View);
-const MotionText = motion(Text);
 
 // Logo do Footer
 const FooterLogo = () => (
-  <MotionView 
-    initial={{ scale: 0 }}
-    whileInView={{ scale: 1 }}
-    transition={{ duration: 0.5, type: "spring" }}
-    className="flex-row items-center mb-4"
-  >
-    <View className="w-8 h-8 mr-2 relative">
-      <View className="absolute inset-0 bg-primary rounded-md transform rotate-12" />
-      <View className="absolute inset-1 bg-neutral rounded-sm" />
-      <View className="absolute inset-2 bg-primary rounded-sm" />
-    </View>
-    <Text className="text-xl font-bold text-primary font-sora">MFE Pré Moldados</Text>
-  </MotionView>
+  <View style={{
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 16,
+    gap: 6
+  }}>
+    <img
+      src={require('../assets/images/logo/Logo 2.png')}
+      alt="Logo MFE"
+      style={{ width: 56, height: 56, objectFit: 'contain', borderRadius: 10 }}
+    />
+  </View>
 );
 
 // Seção de links
-const LinkSection = ({ title, links }) => {
-  const navigation = useNavigation();
-
+const LinkSection = ({ title, links, navigation }) => {
   return (
-    <MotionView
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="mb-6 md:mb-0"
-    >
-      <Text className="text-lg font-bold text-primary mb-3 font-sora">{title}</Text>
+    <View style={{ marginBottom: 24 }}>
+      <Text style={{
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: 'var(--color-primary)',
+        marginBottom: 12,
+        fontFamily: 'Sora',
+        letterSpacing: 0.2
+      }}>{title}</Text>
       {links.map((link, index) => (
         <TouchableOpacity
           key={index}
@@ -45,18 +39,33 @@ const LinkSection = ({ title, links }) => {
               navigation.navigate(link.screen);
             }
           }}
-          className="mb-2"
+          style={{
+            marginBottom: 8,
+            borderRadius: 6,
+            paddingVertical: 4,
+            paddingHorizontal: 2,
+            transitionProperty: 'background',
+            transitionDuration: '0.18s',
+          }}
+          activeOpacity={0.8}
         >
-          <Text className="text-secondary font-sora hover:text-primary transition-colors">
+          <Text style={{
+            color: 'var(--color-secondary)',
+            fontFamily: 'Sora',
+            fontSize: 16,
+            letterSpacing: 0.1,
+            transitionProperty: 'color',
+            transitionDuration: '0.18s',
+          }}>
             {link.name}
           </Text>
         </TouchableOpacity>
       ))}
-    </MotionView>
+    </View>
   );
 };
 
-export default function Footer() {
+export default function Footer({ navigation }) {
   const navegacaoLinks = [
     { name: 'Home', screen: 'Home' },
     { name: 'Sobre', screen: 'Sobre' },
@@ -78,61 +87,133 @@ export default function Footer() {
   ];
 
   return (
-    <MotionView
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 0.8 }}
-      className="bg-gray-100 pt-12 pb-6 px-6"
-    >
-      <View className="max-w-6xl mx-auto">
-        {/* Conteúdo principal do footer */}
-        <View className="flex-col md:flex-row md:justify-between mb-8">
-          {/* Logo e descrição */}
-          <MotionView
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            className="mb-6 md:mb-0 md:w-1/3"
-          >
+    <View style={{
+      backgroundColor: 'var(--color-gray-100)',
+      paddingTop: 48,
+      paddingBottom: 24,
+      paddingHorizontal: 24,
+      width: '100%',
+      animationName: 'fadeIn',
+      animationDuration: '0.7s',
+      animationTimingFunction: 'cubic-bezier(.4,0,.2,1)'
+    }}>
+      <View style={{
+        maxWidth: 1200,
+        alignSelf: 'center',
+        width: '100%'
+      }}>
+        {/* Conteúdo principal do footer - layout row */}
+        <View style={{
+          flexDirection: 'row',
+          alignItems: 'flex-start',
+          justifyContent: 'space-between',
+          marginBottom: 32,
+          gap: 64,
+          flexWrap: 'wrap'
+        }}>
+          {/* Logo e descrição à esquerda */}
+          <View style={{ minWidth: 320, maxWidth: 400, flex: 1 }}>
             <FooterLogo />
-            <Text className="text-secondary font-sora leading-relaxed max-w-sm">
-              Solidez, eficiência e confiabilidade na construção civil. 
+            <Text style={{
+              color: 'var(--color-secondary)',
+              fontFamily: 'Sora',
+              lineHeight: 24,
+              fontSize: 15,
+              marginBottom: 0
+            }}>
+              Solidez, eficiência e confiabilidade na construção civil.<br />
               Especializada em concreto pré-moldado.
             </Text>
-          </MotionView>
+          </View>
 
-          {/* Links de navegação */}
-          <View className="flex-col md:flex-row md:space-x-12 md:w-2/3">
-            <LinkSection title="Navegação" links={navegacaoLinks} />
-            <LinkSection title="Produtos" links={produtoLinks} />
-            <LinkSection title="Contato" links={contatoLinks} />
+          {/* Colunas de links à direita */}
+          <View style={{
+            flexDirection: 'row',
+            gap: 80,
+            flex: 2,
+            justifyContent: 'flex-end',
+            alignItems: 'flex-start',
+            flexWrap: 'wrap',
+            minWidth: 320
+          }}>
+            <LinkSection title="Navegação" links={navegacaoLinks} navigation={navigation} />
+            <LinkSection title="Produtos" links={produtoLinks} navigation={navigation} />
+            <LinkSection title="Contato" links={contatoLinks} navigation={navigation} />
           </View>
         </View>
 
         {/* Linha divisória */}
-        <View className="border-t border-gray-300 pt-6">
-          <MotionView
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            className="flex-col md:flex-row md:justify-between md:items-center"
-          >
+        <View style={{
+          borderTopWidth: 1,
+          borderTopColor: 'var(--color-muro)',
+          paddingTop: 24
+        }}>
+          <View style={{
+            flexDirection: 'column',
+            alignItems: 'center'
+          }}>
             {/* Copyright */}
-            <Text className="text-secondary font-sora text-center md:text-left mb-4 md:mb-0">
+            <Text style={{
+              color: 'var(--color-secondary)',
+              fontFamily: 'Sora',
+              textAlign: 'center',
+              marginBottom: 16,
+              fontSize: 14
+            }}>
               © 2025 MFE Pré Moldados. Todos os direitos reservados.
             </Text>
 
             {/* Links adicionais */}
-            <View className="flex-row justify-center md:justify-end space-x-6">
-              <TouchableOpacity onPress={() => Linking.openURL('tel:21984148121')}>
-                <Text className="text-primary font-sora font-medium">Orçamento</Text>
+            <View style={{
+              flexDirection: 'row',
+              justifyContent: 'center',
+              gap: 24
+            }}>
+              <TouchableOpacity 
+                onPress={() => Linking.openURL('tel:21984148121')}
+                style={{
+                  marginRight: 0,
+                  borderRadius: 8,
+                  backgroundColor: 'var(--color-primary)',
+                  paddingVertical: 7,
+                  paddingHorizontal: 18,
+                  marginHorizontal: 4,
+                  transitionProperty: 'background',
+                  transitionDuration: '0.18s',
+                }}
+                activeOpacity={0.85}
+              >
+                <Text style={{
+                  color: 'var(--color-neutral)',
+                  fontFamily: 'Sora',
+                  fontWeight: '600',
+                  fontSize: 15
+                }}>Orçamento</Text>
               </TouchableOpacity>
-              <TouchableOpacity onPress={() => Linking.openURL('https://instagram.com/mfe_premoldados')}>
-                <Text className="text-primary font-sora font-medium">Instagram</Text>
+              <TouchableOpacity 
+                onPress={() => Linking.openURL('https://instagram.com/mfe_premoldados')}
+                style={{
+                  borderRadius: 8,
+                  backgroundColor: 'var(--color-primary)',
+                  paddingVertical: 7,
+                  paddingHorizontal: 18,
+                  marginHorizontal: 4,
+                  transitionProperty: 'background',
+                  transitionDuration: '0.18s',
+                }}
+                activeOpacity={0.85}
+              >
+                <Text style={{
+                  color: 'var(--color-neutral)',
+                  fontFamily: 'Sora',
+                  fontWeight: '600',
+                  fontSize: 15
+                }}>Instagram</Text>
               </TouchableOpacity>
             </View>
-          </MotionView>
+          </View>
         </View>
       </View>
-    </MotionView>
+    </View>
   );
 }

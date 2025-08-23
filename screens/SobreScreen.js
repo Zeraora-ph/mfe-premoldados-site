@@ -1,188 +1,124 @@
 import React from 'react';
-import { View, Text, ScrollView, Linking, TouchableOpacity } from 'react-native';
-import { motion } from 'framer-motion';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
+// import { FiPhone, FiMail, FiMapPin } from 'react-icons/fi';
 import Footer from '../components/Footer';
 
-const MotionView = motion(View);
-const MotionText = motion(Text);
-const MotionTouchableOpacity = motion(TouchableOpacity);
 
-// Ícones geométricos animados
-const GeometricIcon = ({ delay, size = 60, shape = 'square' }) => {
-  const shapeVariants = {
-    square: "rounded-lg",
-    circle: "rounded-full", 
-    diamond: "rounded-md transform rotate-45"
-  };
+
+export default function SobreScreen({ navigation }) {
+
 
   return (
-    <MotionView
-      initial={{ scale: 0, rotate: -180, opacity: 0 }}
-      animate={{ scale: 1, rotate: 0, opacity: 0.8 }}
-      transition={{ 
-        duration: 1.2, 
-        delay, 
-        type: "spring", 
-        bounce: 0.6 
-      }}
-      className={`bg-primary ${shapeVariants[shape]} shadow-lg`}
-      style={{ width: size, height: size }}
-    />
-  );
-};
+    <ScrollView style={{ flex: 1, backgroundColor: '#FFFFFF' }} showsVerticalScrollIndicator={false}>
+      <View>
+        {/* Header */}
+        <View style={{
+          paddingVertical: 64,
+          paddingHorizontal: 24,
+          alignItems: 'center',
+          position: 'relative'
+        }}>
+          {/* Ícones geométricos de fundo */}
+          <View style={{ position: 'absolute', top: 40, right: 40, width: 40, height: 40, backgroundColor: '#0587F0', opacity: 0.1, borderRadius: 8 }} />
+          <View style={{ position: 'absolute', top: 80, left: 60, width: 50, height: 50, backgroundColor: '#0587F0', opacity: 0.08, borderRadius: 25 }} />
+          <View style={{ position: 'absolute', bottom: 60, right: 80, width: 35, height: 35, backgroundColor: '#0587F0', opacity: 0.12, borderRadius: 6, transform: [{ rotate: '45deg' }] }} />
 
-// Componente de contato
-const ContactItem = ({ icon, title, content, onPress, delay }) => (
-  <MotionView
-    initial={{ opacity: 0, x: -30 }}
-    whileInView={{ opacity: 1, x: 0 }}
-    transition={{ duration: 0.6, delay }}
-    className="bg-neutral rounded-xl shadow-md p-6 mb-4 border border-gray-100"
-  >
-    <View className="flex-row items-center mb-3">
-      <View className="w-12 h-12 bg-primary rounded-lg justify-center items-center mr-4">
-        {icon}
-      </View>
-      <Text className="text-xl font-bold text-primary font-sora">{title}</Text>
-    </View>
-    {onPress ? (
-      <MotionTouchableOpacity
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-        onPress={onPress}
-      >
-        <Text className="text-secondary font-sora text-base leading-relaxed underline">
-          {content}
-        </Text>
-      </MotionTouchableOpacity>
-    ) : (
-      <Text className="text-secondary font-sora text-base leading-relaxed">
-        {content}
-      </Text>
-    )}
-  </MotionView>
-);
-
-export default function SobreScreen() {
-  const handlePhonePress = (phone) => {
-    Linking.openURL(`tel:${phone}`);
-  };
-
-  const handleEmailPress = () => {
-    Linking.openURL('mailto:mfelajes@gmail.com');
-  };
-
-  const handleAddressPress = () => {
-    const address = 'Estrada Rio Douro, 3321, Xerém/RJ';
-    Linking.openURL(`https://maps.google.com/?q=${encodeURIComponent(address)}`);
-  };
-
-  return (
-    <ScrollView className="flex-1 bg-neutral" showsVerticalScrollIndicator={false}>
-      {/* Header com ícones geométricos */}
-      <MotionView className="relative py-16 px-6 items-center">
-        {/* Ícones geométricos de fundo */}
-        <View className="absolute inset-0 justify-center items-center">
-          <View className="flex-row space-x-8 mb-8">
-            <GeometricIcon delay={0.2} shape="square" size={40} />
-            <GeometricIcon delay={0.4} shape="circle" size={50} />
-            <GeometricIcon delay={0.6} shape="diamond" size={35} />
-          </View>
-          <View className="flex-row space-x-12">
-            <GeometricIcon delay={0.8} shape="circle" size={30} />
-            <GeometricIcon delay={1.0} shape="square" size={45} />
-          </View>
+          <Text style={{
+            fontSize: 48,
+            fontWeight: 'bold',
+            color: '#0587F0',
+            textAlign: 'center',
+            marginBottom: 32,
+            fontFamily: 'Sora',
+            zIndex: 10
+          }}>
+            Sobre Nós
+          </Text>
         </View>
 
-        {/* Título principal */}
-        <MotionText
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="text-4xl md:text-6xl font-bold text-primary text-center mb-8 font-sora z-10"
-        >
-          Sobre Nós
-        </MotionText>
-      </MotionView>
-
-      {/* Texto principal */}
-      <MotionView 
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        className="px-6 mb-12"
-      >
-        <MotionText 
-          className="text-lg md:text-xl text-secondary leading-relaxed text-center max-w-4xl mx-auto font-sora"
-        >
-          A MFE Pré Moldados representa solidez, eficiência e confiabilidade na construção civil. 
-          Especializada em concreto pré-moldado, une experiência e inovação.
-        </MotionText>
-      </MotionView>
-
-      {/* Seção de contatos */}
-      <MotionView 
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        className="px-6 pb-16"
-      >
-        <MotionText
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-3xl md:text-4xl font-bold text-primary text-center mb-8 font-sora"
-        >
-          Entre em Contato
-        </MotionText>
-
-        <View className="max-w-2xl mx-auto">
-          <ContactItem
-            icon={<Text className="text-neutral text-lg font-bold">📞</Text>}
-            title="Telefones"
-            content="(21) 98414-8121 / (21) 98510-9827"
-            onPress={() => handlePhonePress('21984148121')}
-            delay={0.2}
-          />
-
-          <ContactItem
-            icon={<Text className="text-neutral text-lg font-bold">✉️</Text>}
-            title="Email"
-            content="mfelajes@gmail.com"
-            onPress={handleEmailPress}
-            delay={0.4}
-          />
-
-          <ContactItem
-            icon={<Text className="text-neutral text-lg font-bold">📍</Text>}
-            title="Endereço"
-            content="Estrada Rio Douro, 3321, Xerém/RJ"
-            onPress={handleAddressPress}
-            delay={0.6}
-          />
+        {/* Texto principal */}
+        <View style={{
+          paddingHorizontal: 24,
+          marginBottom: 48,
+          alignItems: 'center',
+          width: '100%',
+        }}>
+          <Text style={{
+            fontSize: 20,
+            color: '#96A0AA',
+            lineHeight: 30,
+            textAlign: 'center',
+            maxWidth: 800,
+            alignSelf: 'center',
+            fontFamily: 'Sora'
+          }}>
+            A MFE Pré Moldados representa solidez, eficiência e confiabilidade na construção civil. 
+            Especializada em concreto pré-moldado, une experiência e inovação.
+          </Text>
         </View>
 
-        {/* CTA final */}
-        <MotionView
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="items-center mt-12"
-        >
-          <MotionTouchableOpacity
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onPress={() => handlePhonePress('21984148121')}
-            className="bg-primary px-8 py-4 rounded-xl shadow-lg focus-visible"
+
+        {/* Mini-mapa Google Maps no topo */}
+        <View style={{ paddingHorizontal: 0, marginBottom: 48, alignItems: 'center', width: '100%' }}>
+          <Text style={{ fontSize: 32, color: '#0587F0', fontWeight: 'bold', marginBottom: 16, fontFamily: 'Sora', textAlign: 'center' }}>Onde Estamos</Text>
+          <div style={{ width: '100%', maxWidth: 900, margin: '0 auto', borderRadius: 18, overflow: 'hidden', boxShadow: '0 2px 16px #0002', marginBottom: 20 }}>
+            <iframe
+              title="Mapa Localização MFE"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3677.073282365654!2d-43.33801962466944!3d-22.82796407931209!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9965e2e2e2e2e2e3%3A0x6e2e2e2e2e2e2e2e!2sEstrada%20Rio%20Douro%2C%203321%20-%20Xer%C3%A9m%2C%20Duque%20de%20Caxias%20-%20RJ%2C%2025250-000!5e0!3m2!1spt-BR!2sbr!4v1692812345678!5m2!1spt-BR!2sbr"
+              width="100%"
+              height="420"
+              style={{ border: 0 }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+          <TouchableOpacity
+            onPress={() => window.open('https://maps.app.goo.gl/z3jEAUzQyz3KS11S6', '_blank')}
+            style={{
+              backgroundColor: '#0587F0',
+              paddingHorizontal: 32,
+              paddingVertical: 16,
+              borderRadius: 10,
+              marginBottom: 16,
+              marginTop: 8
+            }}
             accessibilityRole="button"
-            accessibilityLabel="Solicitar orçamento por telefone"
+            accessibilityLabel="Abrir localização no Google Maps"
           >
-            <Text className="text-neutral font-bold text-lg font-sora">Solicitar Orçamento</Text>
-          </MotionTouchableOpacity>
-        </MotionView>
-      </MotionView>
-      
-      <Footer />
+            <Text style={{ color: '#fff', fontWeight: 'bold', fontSize: 18 }}>Ver no Google Maps</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Missão, Visão, Valores, Diferenciais e Detalhes */}
+        <View style={{ paddingHorizontal: 24, marginBottom: 48, alignItems: 'center', width: '100%' }}>
+          <Text style={{ fontSize: 28, color: '#0587F0', fontWeight: 'bold', marginBottom: 16, fontFamily: 'Sora', textAlign: 'center' }}>Missão</Text>
+          <Text style={{ fontSize: 18, color: '#96A0AA', lineHeight: 28, marginBottom: 24, fontFamily: 'Sora', textAlign: 'center', maxWidth: 800 }}>
+            Oferecer soluções em concreto pré-moldado com qualidade, agilidade e atendimento personalizado, contribuindo para o sucesso das obras dos nossos clientes.
+          </Text>
+          <Text style={{ fontSize: 28, color: '#0587F0', fontWeight: 'bold', marginBottom: 16, fontFamily: 'Sora', textAlign: 'center' }}>Visão</Text>
+          <Text style={{ fontSize: 18, color: '#96A0AA', lineHeight: 28, marginBottom: 24, fontFamily: 'Sora', textAlign: 'center', maxWidth: 800 }}>
+            Ser referência em pré-moldados no estado do Rio de Janeiro, reconhecida pela inovação, confiança e excelência no atendimento.
+          </Text>
+          <Text style={{ fontSize: 28, color: '#0587F0', fontWeight: 'bold', marginBottom: 16, fontFamily: 'Sora', textAlign: 'center' }}>Valores</Text>
+          <Text style={{ fontSize: 18, color: '#96A0AA', lineHeight: 28, marginBottom: 24, fontFamily: 'Sora', textAlign: 'center', maxWidth: 800 }}>
+            Ética, respeito, compromisso com o cliente, inovação, qualidade e responsabilidade socioambiental.
+          </Text>
+          <Text style={{ fontSize: 28, color: '#0587F0', fontWeight: 'bold', marginBottom: 16, fontFamily: 'Sora', textAlign: 'center' }}>Diferenciais</Text>
+          <Text style={{ fontSize: 18, color: '#96A0AA', lineHeight: 28, marginBottom: 32, fontFamily: 'Sora', textAlign: 'center', maxWidth: 800 }}>
+            • Equipe experiente e qualificada<br/>
+            • Atendimento consultivo<br/>
+            • Entrega rápida e segura<br/>
+            • Produtos sob medida para sua necessidade<br/>
+            • Compromisso com prazos e qualidade
+          </Text>
+          <Text style={{ fontSize: 28, color: '#0587F0', fontWeight: 'bold', marginBottom: 16, fontFamily: 'Sora', textAlign: 'center' }}>Nossa Estrutura</Text>
+          <Text style={{ fontSize: 18, color: '#96A0AA', lineHeight: 28, marginBottom: 32, fontFamily: 'Sora', textAlign: 'center', maxWidth: 800 }}>
+            Contamos com parque fabril próprio, frota de entrega e equipe técnica especializada para garantir qualidade e agilidade em cada etapa do seu projeto.
+          </Text>
+        </View>
+      </View>
+      <Footer navigation={navigation} />
     </ScrollView>
   );
 }

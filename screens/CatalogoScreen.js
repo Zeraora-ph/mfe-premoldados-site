@@ -1,15 +1,64 @@
-import React, { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Modal, Dimensions } from 'react-native';
-import { motion, AnimatePresence } from 'framer-motion';
-import Footer from '../components/Footer';
+import React, { useState, useEffect } from 'react';
+// Imagens variantes do Cobogó
+const cobogoVariantes = [
+  require('../assets/images/produtos/Cobogó flor.png'),
+  require('../assets/images/produtos/Cobogó anti-chuva.png'),
+  require('../assets/images/produtos/Cobogó taco_chines.png'),
+];
 
-const MotionView = motion(View);
-const MotionText = motion(Text);
-const MotionTouchableOpacity = motion(TouchableOpacity);
+// Imagens variantes do Bloco de Vedação e suas medidas
+const blocoVedacaoVariantes = [
+  { img: require('../assets/images/produtos/Bloco 10.png'), medida: '10x19x39cm' },
+  { img: require('../assets/images/produtos/Bloco 14.png'), medida: '14x19x39cm' },
+  { img: require('../assets/images/produtos/Bloco 19.png'), medida: '19x19x39cm' },
+];
+import { View, Text, ScrollView, TouchableOpacity, Modal, Dimensions } from 'react-native';
+import '../../mfe-premoldados-site/global-card-hover.css';
+import Footer from '../components/Footer';
+import { Image } from 'react-native';
 
 const { width } = Dimensions.get('window');
 
 // Dados dos produtos
+// Imagens dos produtos
+const produtoImagens = {
+  "Bloco de Vedação": require('../assets/images/produtos/Bloco 14.png'),
+  "Piso Grama": require('../assets/images/produtos/Piso Grama.webp'),
+  "Laje Pré-Moldada": require('../assets/images/produtos/laje pre moldada.webp'),
+  "Cobogó": require('../assets/images/produtos/Cobogó flor.png'),
+  "Bloco Estrutural": require('../assets/images/produtos/Em breve.webp'),
+  "Meio Fio": require('../assets/images/produtos/Meio Fio Liso-80x25.png'),
+  "Canaleta": require('../assets/images/produtos/Canaleta 14.png'),
+  "Mourão": require('../assets/images/produtos/Mourão.png'),
+  // Placa de Muro agora terá variantes
+  "Placa de Muro Reta": require('../assets/images/produtos/Capa de Muro Reta.webp'),
+  "Placa de Muro Casinha": require('../assets/images/produtos/Capa de Muro Telhadinho.webp'),
+};
+// Função para abrir WhatsApp com mensagem personalizada
+function abrirWhatsapp(produto) {
+  const numero = '5521984148121'; // DDI+DDD+numero
+    let texto = `Quero saber mais sobre esse produto: *${produto.nome}*\n`;  
+  // Handle require() image object for web
+  if (produto.imagem) {
+    let imgUrl = '';
+    if (typeof produto.imagem === 'string') {
+      imgUrl = produto.imagem;
+    } else if (produto.imagem.default) {
+      imgUrl = produto.imagem.default;
+    } else if (produto.imagem.uri) {
+      imgUrl = produto.imagem.uri;
+    }
+    if (imgUrl) {
+      // If not an absolute URL, try to build it
+      if (!/^https?:\/\//.test(imgUrl)) {
+        imgUrl = window.location.origin + (imgUrl.startsWith('/') ? imgUrl : '/' + imgUrl);
+      }
+      texto += `Imagem: ${imgUrl}`;
+    }
+  }
+  const url = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+  window.open(url, '_blank');
+}
 const produtos = [
   {
     id: 1,
@@ -17,6 +66,7 @@ const produtos = [
     categoria: "Blocos",
     medidas: "14x19x39cm",
     descricao: "Resistência e praticidade para suas paredes com acabamento perfeito",
+    imagem: produtoImagens["Bloco de Vedação"],
     placeholder: { color: "#8B8B8B", shape: "rectangle" }
   },
   {
@@ -25,14 +75,16 @@ const produtos = [
     categoria: "Pisos",
     medidas: "50x50x8cm",
     descricao: "Solução ecológica e durável para estacionamentos e áreas verdes",
+    imagem: produtoImagens["Piso Grama"],
     placeholder: { color: "#4A5D23", shape: "grid" }
   },
   {
     id: 3,
     nome: "Laje Pré-Moldada",
     categoria: "Lajes",
-    medidas: "12x25x500cm",
+    medidas: "Sob-Medida",
     descricao: "Estrutura resistente com instalação rápida e economia de tempo",
+    imagem: produtoImagens["Laje Pré-Moldada"],
     placeholder: { color: "#6B7280", shape: "beam" }
   },
   {
@@ -41,6 +93,7 @@ const produtos = [
     categoria: "Decorativos",
     medidas: "39x39x7cm",
     descricao: "Design moderno que combina ventilação e privacidade",
+    imagem: produtoImagens["Cobogó"],
     placeholder: { color: "#0587F0", shape: "pattern" }
   },
   {
@@ -48,7 +101,8 @@ const produtos = [
     nome: "Bloco Estrutural",
     categoria: "Blocos",
     medidas: "14x19x39cm",
-    descricao: "Máxima resistência para construções que exigem segurança",
+    descricao: "Em breve",
+    imagem: produtoImagens["Bloco Estrutural"],
     placeholder: { color: "#374151", shape: "rectangle" }
   },
   {
@@ -57,14 +111,16 @@ const produtos = [
     categoria: "Urbanos",
     medidas: "100x15x30cm",
     descricao: "Delimitação urbana com durabilidade e acabamento profissional",
+    imagem: produtoImagens["Meio Fio"],
     placeholder: { color: "#9CA3AF", shape: "curb" }
   },
   {
     id: 7,
     nome: "Canaleta",
-    categoria: "Drenagem",
-    medidas: "100x30x15cm",
-    descricao: "Escoamento eficiente para águas pluviais e drenagem",
+    categoria: "Estruturais",
+    medidas: "14x19x39cm",
+    descricao: "Utilizada como forma para vergas, cintas e elementos estruturais de concreto armado, facilitando a passagem de ferragens e concreto na alvenaria estrutural.",
+    imagem: produtoImagens["Canaleta"],
     placeholder: { color: "#6B7280", shape: "channel" }
   },
   {
@@ -73,123 +129,305 @@ const produtos = [
     categoria: "Estruturais",
     medidas: "12x12x280cm",
     descricao: "Sustentação robusta para cercas e estruturas diversas",
+    imagem: produtoImagens["Mourão"],
     placeholder: { color: "#4B5563", shape: "post" }
   },
   {
     id: 9,
     nome: "Placa de Muro",
     categoria: "Muros",
-    medidas: "200x50x5cm",
+    medidas: "17x80cm, 19x80cm, 23x80cm, 26x80cm",
     descricao: "Fechamento rápido e elegante para qualquer projeto",
-    placeholder: { color: "#D1D5DB", shape: "panel" }
+    imagem: [produtoImagens["Placa de Muro Reta"], produtoImagens["Placa de Muro Casinha"]],
+    placeholder: { color: "#D1D5DB", shape: "panel" },
+    variantes: [
+      { img: produtoImagens["Placa de Muro Reta"], nome: 'Reta' },
+      { img: produtoImagens["Placa de Muro Casinha"], nome: 'Casinha' }
+    ]
   }
 ];
 
-// Componente de placeholder visual
-const ProductPlaceholder = ({ color, shape, size = 120 }) => {
-  const shapes = {
-    rectangle: <View className="w-full h-full rounded-md" style={{ backgroundColor: color }} />,
-    grid: (
-      <View className="w-full h-full rounded-md flex-row flex-wrap" style={{ backgroundColor: color }}>
-        {[...Array(9)].map((_, i) => (
-          <View key={i} className="w-1/3 h-1/3 border border-white opacity-60" />
-        ))}
-      </View>
-    ),
-    beam: <View className="w-full h-6 rounded-sm mt-12" style={{ backgroundColor: color }} />,
-    pattern: (
-      <View className="w-full h-full rounded-md justify-center items-center" style={{ backgroundColor: color }}>
-        <View className="w-8 h-8 border-2 border-white rounded-full" />
-      </View>
-    ),
-    curb: <View className="w-full h-8 rounded-t-lg mt-16" style={{ backgroundColor: color }} />,
-    channel: (
-      <View className="w-full h-full rounded-md justify-end" style={{ backgroundColor: color }}>
-        <View className="w-full h-4 bg-blue-200 rounded-b-md" />
-      </View>
-    ),
-    post: <View className="w-6 h-full rounded-sm mx-auto" style={{ backgroundColor: color }} />,
-    panel: <View className="w-full h-full rounded-md" style={{ backgroundColor: color }} />
+// Componente de imagem do produto
+const ProductImage = ({ imagem, size = 120, isCobogo, isBlocoVedacao, isPlacaMuro, placaMuroVariantes, onPlacaMuroIndex, onBlocoVedacaoIndex }) => {
+  // Helper to get image src from require() or string
+  const getImgSrc = (img) => {
+    if (!img) return '';
+    if (typeof img === 'string') return img;
+    if (img.default) return img.default;
+    if (img.uri) return img.uri;
+    return '';
   };
 
+  // Carrossel para variantes da Placa de Muro
+  const [placaIndex, setPlacaIndex] = useState(0);
+  const [placaFade, setPlacaFade] = useState(true);
+
+  useEffect(() => {
+    if (!isPlacaMuro) return;
+    const variantes = placaMuroVariantes || [];
+    if (variantes.length < 2) return;
+    const interval = setInterval(() => {
+      setPlacaFade(false);
+      setTimeout(() => {
+        setPlacaIndex((prev) => (prev + 1) % variantes.length);
+        setPlacaFade(true);
+      }, 600);
+    }, 3500);
+    return () => clearInterval(interval);
+  }, [isPlacaMuro, placaMuroVariantes]);
+
+  useEffect(() => {
+    if (isPlacaMuro && onPlacaMuroIndex) {
+      onPlacaMuroIndex(placaIndex);
+    }
+  }, [placaIndex, isPlacaMuro, onPlacaMuroIndex]);
+  if (isPlacaMuro && Array.isArray(placaMuroVariantes) && placaMuroVariantes.length > 0) {
+    const variante = placaMuroVariantes[placaIndex];
+    return (
+      <div style={{ justifyContent: 'center', alignItems: 'center', width: size, height: size, display: 'flex' }}>
+        <img
+          src={getImgSrc(variante.img)}
+          alt={`Placa de Muro ${variante.nome}`}
+          style={{
+            width: size,
+            height: size,
+            objectFit: 'contain',
+            borderRadius: 10,
+            opacity: placaFade ? 1 : 0,
+            transition: 'opacity 0.7s cubic-bezier(.4,0,.2,1)'
+          }}
+        />
+      </div>
+    );
+  }
+  // Carrossel para variantes do Cobogó e Bloco de Vedação com transição suave
+  const [index, setIndex] = useState(0);
+  const [fade, setFade] = useState(true);
+
+  useEffect(() => {
+    if (!isCobogo && !isBlocoVedacao) return;
+    const variantes = isCobogo ? cobogoVariantes : blocoVedacaoVariantes;
+    const interval = setInterval(() => {
+      setFade(false);
+      setTimeout(() => {
+        setIndex((prev) => (prev + 1) % variantes.length);
+        setFade(true);
+      }, 600); // fade-out mais lento
+    }, 3500); // tempo de exibição maior
+    return () => clearInterval(interval);
+  }, [isCobogo, isBlocoVedacao]);
+
+  useEffect(() => {
+    if (isBlocoVedacao && onBlocoVedacaoIndex) {
+      onBlocoVedacaoIndex(index);
+    }
+  }, [index, isBlocoVedacao, onBlocoVedacaoIndex]);
+
+  if (isCobogo) {
+    return (
+      <div style={{ justifyContent: 'center', alignItems: 'center', width: size, height: size, display: 'flex' }}>
+        <img
+          src={getImgSrc(cobogoVariantes[index])}
+          alt={'Cobogó'}
+          style={{
+            width: size,
+            height: size,
+            objectFit: 'contain',
+            borderRadius: 10,
+            opacity: fade ? 1 : 0,
+            transition: 'opacity 0.7s cubic-bezier(.4,0,.2,1)'
+          }}
+        />
+      </div>
+    );
+  }
+  if (isBlocoVedacao) {
+    return (
+      <div style={{ justifyContent: 'center', alignItems: 'center', width: size, height: size, display: 'flex' }}>
+        <img
+          src={getImgSrc(blocoVedacaoVariantes[index].img)}
+          alt={'Bloco de Vedação'}
+          style={{
+            width: size,
+            height: size,
+            objectFit: 'contain',
+            borderRadius: 10,
+            opacity: fade ? 1 : 0,
+            transition: 'opacity 0.7s cubic-bezier(.4,0,.2,1)'
+          }}
+        />
+      </div>
+    );
+  }
   return (
-    <View className="justify-center items-center" style={{ width: size, height: size }}>
-      {shapes[shape]}
-    </View>
+    <div style={{ justifyContent: 'center', alignItems: 'center', width: size, height: size, display: 'flex' }}>
+      {imagem ? (
+        Array.isArray(imagem) ? (
+          <img
+            src={getImgSrc(imagem[0])}
+            alt="Produto"
+            style={{ width: size, height: size, objectFit: 'contain', borderRadius: 10 }}
+          />
+        ) : (
+          <img
+            src={getImgSrc(imagem)}
+            alt="Produto"
+            style={{ width: size, height: size, objectFit: 'contain', borderRadius: 10 }}
+          />
+        )
+      ) : (
+        <div style={{ width: size, height: size, backgroundColor: '#e5e7eb', borderRadius: 10 }} />
+      )}
+    </div>
   );
 };
 
 // Card do produto
-const ProductCard = ({ produto, onPress, index }) => (
-  <MotionTouchableOpacity
-    initial={{ opacity: 0, y: 20 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.5, delay: index * 0.1 }}
-    whileHover={{ y: -5, scale: 1.02 }}
-    whileTap={{ scale: 0.98 }}
-    onPress={() => onPress(produto)}
-    className="bg-neutral rounded-xl shadow-lg p-4 m-2 border border-gray-100"
-    style={{ width: width > 768 ? 280 : (width - 60) / 2 }}
-  >
-    <ProductPlaceholder 
-      color={produto.placeholder.color} 
-      shape={produto.placeholder.shape}
-      size={width > 768 ? 120 : 100}
-    />
-    
-    <View className="mt-4">
-      <Text className="text-lg font-bold text-primary mb-1 font-sora">{produto.nome}</Text>
-      <Text className="text-sm text-secondary mb-2 font-sora">{produto.medidas}</Text>
-      <Text className="text-sm text-secondary leading-relaxed font-sora" numberOfLines={2}>
-        {produto.descricao}
-      </Text>
-    </View>
-  </MotionTouchableOpacity>
-);
+const ProductCard = ({ produto, onPress }) => {
+  const [blocoIndex, setBlocoIndex] = useState(0);
+  const [placaIndex, setPlacaIndex] = useState(0);
+  const isBlocoVedacao = produto.nome === 'Bloco de Vedação';
+  const isPlacaMuro = produto.nome === 'Placa de Muro';
+  return (
+    <div className="card-hover" onClick={() => onPress(produto)} style={{ width: 240, minHeight: 320, margin: 12, borderRadius: 12, background: '#fff', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', border: '1px solid #f3f4f6', boxSizing: 'border-box' }}>
+      <ProductImage
+        imagem={produto.imagem}
+        size={width > 768 ? 120 : 100}
+        isCobogo={produto.nome === 'Cobogó'}
+        isBlocoVedacao={isBlocoVedacao}
+        onBlocoVedacaoIndex={isBlocoVedacao ? setBlocoIndex : undefined}
+        isPlacaMuro={isPlacaMuro}
+        placaMuroVariantes={isPlacaMuro ? produto.variantes : undefined}
+        onPlacaMuroIndex={isPlacaMuro ? setPlacaIndex : undefined}
+      />
+      <div style={{ marginTop: 16, width: '100%' }}>
+        <div style={{ fontSize: 18, fontWeight: 'bold', color: '#0587F0', marginBottom: 4, fontFamily: 'Sora' }}>{produto.nome}</div>
+        {isBlocoVedacao ? (
+          <div style={{ fontSize: 14, color: '#96A0AA', marginBottom: 8, fontFamily: 'Sora' }}>{blocoVedacaoVariantes[blocoIndex].medida}</div>
+        ) : isPlacaMuro ? (
+          <div style={{ fontSize: 14, color: '#96A0AA', marginBottom: 8, fontFamily: 'Sora' }}>{produto.medidas}</div>
+        ) : (
+          <div style={{ fontSize: 14, color: '#96A0AA', marginBottom: 8, fontFamily: 'Sora' }}>{produto.medidas}</div>
+        )}
+        <div className="card-details" style={{ fontSize: 14, color: '#96A0AA', lineHeight: '20px', fontFamily: 'Sora' }}>{produto.descricao}</div>
+      </div>
+    </div>
+  );
+};
 
 // Modal de detalhes
-const ProductModal = ({ produto, visible, onClose }) => (
-  <Modal visible={visible} transparent animationType="fade">
-    <View className="flex-1 bg-black bg-opacity-50 justify-center items-center p-4">
-      <MotionView
-        initial={{ scale: 0.8, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        className="bg-neutral rounded-xl p-6 max-w-md w-full"
-      >
-        <ProductPlaceholder 
-          color={produto?.placeholder?.color} 
-          shape={produto?.placeholder?.shape}
-          size={200}
-        />
-        
-        <Text className="text-2xl font-bold text-primary mt-4 mb-2 font-sora text-center">
-          {produto?.nome}
-        </Text>
-        
-        <Text className="text-lg text-secondary mb-4 font-sora text-center">
-          {produto?.medidas}
-        </Text>
-        
-        <Text className="text-base text-secondary leading-relaxed mb-6 font-sora text-center">
-          {produto?.descricao}
-        </Text>
-        
-        <MotionTouchableOpacity
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          onPress={onClose}
-          className="bg-primary px-6 py-3 rounded-lg focus-visible"
-          accessibilityRole="button"
-          accessibilityLabel="Fechar detalhes do produto"
-        >
-          <Text className="text-neutral font-bold text-center font-sora">Fechar</Text>
-        </MotionTouchableOpacity>
-      </MotionView>
-    </View>
-  </Modal>
-);
+const ProductModal = ({ produto, visible, onClose }) => {
+  const [placaIndex, setPlacaIndex] = useState(0);
+  const isPlacaMuro = produto?.nome === 'Placa de Muro';
+  return (
+    <Modal visible={visible} transparent animationType="fade">
+      <View style={{
+        flex: 1,
+        backgroundColor: 'rgba(0,0,0,0.5)',
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: 16
+      }}>
+        <View style={{
+          backgroundColor: '#FFFFFF',
+          borderRadius: 12,
+          padding: 24,
+          maxWidth: 400,
+          width: '100%',
+          alignItems: 'center',
+          justifyContent: 'center',
+          display: 'flex',
+        }}>
+          {/* Imagem do produto, se houver */}
+          {produto?.nome === 'Bloco de Vedação' ? (
+            <>
+              <ProductImage
+                imagem={produto?.imagem}
+                size={200}
+                isBlocoVedacao={true}
+              />
+              <Text style={{ fontSize: 18, color: '#96A0AA', marginBottom: 8, fontFamily: 'Sora', textAlign: 'center' }} />
+            </>
+          ) : isPlacaMuro ? (
+            <ProductImage
+              imagem={produto?.imagem}
+              size={200}
+              isPlacaMuro={true}
+              placaMuroVariantes={produto.variantes}
+              onPlacaMuroIndex={setPlacaIndex}
+            />
+          ) : produto?.nome ? (
+            <ProductImage
+              imagem={produto?.imagem}
+              size={200}
+              isCobogo={produto?.nome === 'Cobogó'}
+            />
+          ) : null}
+          <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0587F0', marginTop: 16, marginBottom: 8, fontFamily: 'Sora', textAlign: 'center' }}>
+            {produto?.nome}
+          </Text>
+          {produto?.nome === 'Bloco de Vedação' ? (
+            <Text style={{ fontSize: 18, color: '#96A0AA', marginBottom: 16, fontFamily: 'Sora', textAlign: 'center' }}>
+              10x19x39cm, 14x19x39cm, 19x19x39cm
+            </Text>
+          ) : isPlacaMuro ? (
+            <Text style={{ fontSize: 18, color: '#96A0AA', marginBottom: 16, fontFamily: 'Sora', textAlign: 'center' }}>
+              17x80cm, 19x80cm, 23x80cm, 26x80cm
+            </Text>
+          ) : (
+            <Text style={{ fontSize: 18, color: '#96A0AA', marginBottom: 16, fontFamily: 'Sora', textAlign: 'center' }}>
+              {produto?.medidas}
+            </Text>
+          )}
+          <Text style={{ fontSize: 16, color: '#96A0AA', lineHeight: 24, marginBottom: 24, fontFamily: 'Sora', textAlign: 'center' }}>
+            {produto?.descricao}
+          </Text>
+          {/* Botão WhatsApp sempre visível, mesmo se produto for null */}
+          <TouchableOpacity
+            onPress={() => produto && abrirWhatsapp(produto)}
+            style={{
+              backgroundColor: '#25D366',
+              paddingHorizontal: 24,
+              paddingVertical: 12,
+              borderRadius: 8,
+              marginBottom: 12,
+              marginTop: 4,
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 8,
+              width: '100%',
+              justifyContent: 'center',
+              opacity: produto ? 1 : 0.5,
+              pointerEvents: produto ? 'auto' : 'none'
+            }}
+            accessibilityRole="button"
+            accessibilityLabel={`Falar no WhatsApp sobre ${produto?.nome || 'produto'}`}
+          >
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" style={{ width: 22, height: 22, marginRight: 8 }} />
+            <Text style={{ color: '#fff', fontWeight: 'bold', fontSize: 16 }}>Falar no WhatsApp</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={onClose}
+            style={{
+              backgroundColor: '#0587F0',
+              paddingHorizontal: 24,
+              paddingVertical: 12,
+              borderRadius: 8,
+              width: '100%',
+              marginTop: 4
+            }}
+            accessibilityRole="button"
+            accessibilityLabel="Fechar detalhes do produto"
+          >
+            <Text style={{ color: '#FFFFFF', fontWeight: 'bold', textAlign: 'center', fontFamily: 'Sora' }}>Fechar</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </Modal>
+  );
+};
 
-export default function CatalogoScreen() {
+export default function CatalogoScreen({ navigation }) {
   const [filtroAtivo, setFiltroAtivo] = useState('Todos');
   const [produtoSelecionado, setProdutoSelecionado] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
@@ -206,61 +444,73 @@ export default function CatalogoScreen() {
   };
 
   return (
-    <ScrollView className="flex-1 bg-neutral" showsVerticalScrollIndicator={false}>
+    <ScrollView style={{ flex: 1, backgroundColor: '#FFFFFF' }} showsVerticalScrollIndicator={false}>
       {/* Header */}
-      <MotionView
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="p-6"
-      >
-        <Text className="text-4xl md:text-5xl font-bold text-primary text-center mb-4 font-sora">
+      <View style={{ padding: 24 }}>
+        <Text style={{
+          fontSize: 40,
+          fontWeight: 'bold',
+          color: '#0587F0',
+          textAlign: 'center',
+          marginBottom: 16,
+          fontFamily: 'Sora'
+        }}>
           Catálogo
         </Text>
-        <Text className="text-secondary text-center font-sora text-lg">
+        <Text style={{
+          color: '#96A0AA',
+          textAlign: 'center',
+          fontFamily: 'Sora',
+          fontSize: 18
+        }}>
           Conheça nossa linha completa de produtos
         </Text>
-      </MotionView>
+      </View>
 
       {/* Filtros */}
-      <MotionView
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.2 }}
-        className="px-4 mb-6"
-      >
+      <View style={{ paddingHorizontal: 16, marginBottom: 24 }}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-          <View className="flex-row space-x-3 px-2">
+          <View style={{ flexDirection: 'row', paddingHorizontal: 8 }}>
             {categorias.map((categoria) => (
               <TouchableOpacity
                 key={categoria}
                 onPress={() => setFiltroAtivo(categoria)}
-                className={`px-4 py-2 rounded-full ${
-                  filtroAtivo === categoria ? 'bg-primary' : 'bg-gray-200'
-                }`}
+                style={{
+                  paddingHorizontal: 16,
+                  paddingVertical: 8,
+                  borderRadius: 20,
+                  backgroundColor: filtroAtivo === categoria ? '#0587F0' : '#e5e7eb',
+                  marginRight: 12
+                }}
               >
-                <Text className={`font-sora font-medium ${
-                  filtroAtivo === categoria ? 'text-neutral' : 'text-secondary'
-                }`}>
+                <Text style={{
+                  fontFamily: 'Sora',
+                  fontWeight: '500',
+                  color: filtroAtivo === categoria ? '#FFFFFF' : '#96A0AA'
+                }}>
                   {categoria}
                 </Text>
               </TouchableOpacity>
             ))}
           </View>
         </ScrollView>
-      </MotionView>
+      </View>
 
       {/* Grid de produtos */}
-      <View className="flex-row flex-wrap justify-center px-2 pb-8">
-        <AnimatePresence>
-          {produtosFiltrados.map((produto, index) => (
-            <ProductCard
-              key={produto.id}
-              produto={produto}
-              onPress={abrirModal}
-              index={index}
-            />
-          ))}
-        </AnimatePresence>
+      <View style={{
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        paddingHorizontal: 8,
+        paddingBottom: 32
+      }}>
+        {produtosFiltrados.map((produto) => (
+          <ProductCard
+            key={produto.id}
+            produto={produto}
+            onPress={abrirModal}
+          />
+        ))}
       </View>
 
       {/* Modal */}
@@ -270,7 +520,7 @@ export default function CatalogoScreen() {
         onClose={() => setModalVisible(false)}
       />
       
-      <Footer />
+      <Footer navigation={navigation} />
     </ScrollView>
   );
 }

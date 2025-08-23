@@ -1,9 +1,5 @@
-import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { Platform } from 'react-native';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState } from 'react';
+import { View, Text, Platform } from 'react-native';
 
 // Import CSS for web
 if (Platform.OS === 'web') {
@@ -39,95 +35,28 @@ import CatalogoScreen from './screens/CatalogoScreen';
 import ContatoScreen from './screens/ContatoScreen';
 import Header from './components/Header';
 
-const Stack = createNativeStackNavigator();
-const MotionView = motion.View;
-
-// Componente wrapper para transições de página
-const PageTransition = ({ children }) => (
-  <MotionView
-    initial={{ opacity: 0, y: 20 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: -20 }}
-    transition={{ duration: 0.3, ease: 'easeInOut' }}
-    style={{ flex: 1 }}
-  >
-    {children}
-  </MotionView>
-);
-
-// Screens com transições
-const AnimatedHomeScreen = () => (
-  <PageTransition>
-    <HomeScreen />
-  </PageTransition>
-);
-
-const AnimatedSobreScreen = () => (
-  <PageTransition>
-    <SobreScreen />
-  </PageTransition>
-);
-
-const AnimatedCatalogoScreen = () => (
-  <PageTransition>
-    <CatalogoScreen />
-  </PageTransition>
-);
-
-const AnimatedContatoScreen = () => (
-  <PageTransition>
-    <ContatoScreen />
-  </PageTransition>
-);
-
 export default function App() {
+  const [currentScreen, setCurrentScreen] = useState('Home');
+
+  const renderScreen = () => {
+    switch (currentScreen) {
+      case 'Home':
+        return <HomeScreen navigation={{ navigate: setCurrentScreen }} />;
+      case 'Sobre':
+        return <SobreScreen navigation={{ navigate: setCurrentScreen }} />;
+      case 'Catalogo':
+        return <CatalogoScreen navigation={{ navigate: setCurrentScreen }} />;
+      case 'Contato':
+        return <ContatoScreen navigation={{ navigate: setCurrentScreen }} />;
+      default:
+        return <HomeScreen navigation={{ navigate: setCurrentScreen }} />;
+    }
+  };
+
   return (
-    <SafeAreaProvider>
-      <NavigationContainer>
-        <AnimatePresence mode="wait">
-          <Stack.Navigator
-            screenOptions={{
-              header: () => <Header />,
-              contentStyle: { backgroundColor: '#FFFFFF' },
-              animation: 'fade',
-              animationDuration: 300
-            }}
-          >
-            <Stack.Screen 
-              name="Home" 
-              component={AnimatedHomeScreen}
-              options={{ 
-                title: 'Home - MFE Pré Moldados',
-                headerTitle: 'Home'
-              }}
-            />
-            <Stack.Screen 
-              name="Sobre" 
-              component={AnimatedSobreScreen}
-              options={{ 
-                title: 'Sobre - MFE Pré Moldados',
-                headerTitle: 'Sobre'
-              }}
-            />
-            <Stack.Screen 
-              name="Catalogo" 
-              component={AnimatedCatalogoScreen}
-              options={{ 
-                title: 'Catálogo - MFE Pré Moldados',
-                headerTitle: 'Catálogo'
-              }}
-            />
-            <Stack.Screen 
-              name="Contato" 
-              component={AnimatedContatoScreen}
-              options={{ 
-                title: 'Contato - MFE Pré Moldados',
-                headerTitle: 'Contato'
-              }}
-            />
-          </Stack.Navigator>
-        </AnimatePresence>
-      </NavigationContainer>
-    </SafeAreaProvider>
+    <View style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
+      <Header navigation={{ navigate: setCurrentScreen }} currentScreen={currentScreen} />
+      {renderScreen()}
+    </View>
   );
 }

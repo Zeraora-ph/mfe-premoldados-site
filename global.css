@@ -1,6 +1,3 @@
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities';
 
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;700&display=swap');
 
@@ -14,66 +11,126 @@ body {
   padding: 0;
   scroll-behavior: smooth;
 }
-
-/* Animações globais para botões */
-.btn-hover {
-  transition: all 0.2s ease-in-out;
+/* === Variáveis de Cores === */
+:root {
+  --color-primary: #0587F0;
+  --color-secondary: #96A0AA;
+  --color-neutral: #FFFFFF;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-bloco: #8B8B8B;
+  --color-bloco-dark: #374151;
+  --color-piso: #4A5D23;
+  --color-laje: #6B7280;
+  --color-decorativo: #0587F0;
+  --color-urbano: #9CA3AF;
+  --color-drenagem: #B6E0FE;
+  --color-estrutural: #4B5563;
+  --color-muro: #D1D5DB;
 }
 
-.btn-hover:hover {
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  font-family: 'Sora', system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-neutral);
+  color: var(--color-secondary);
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  min-height: 100vh;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* === Botões === */
+.btn {
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75em 2em;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(.4,0,.2,1), box-shadow 0.18s cubic-bezier(.4,0,.2,1), background 0.18s;
+  box-shadow: 0 2px 8px rgba(5,135,240,0.08);
+  outline: none;
+  will-change: transform;
+}
+.btn:hover, .btn:focus-visible {
   transform: scale(1.05);
-  box-shadow: 0 10px 25px rgba(5, 135, 240, 0.2);
+  background: #0366c7;
+  box-shadow: 0 8px 24px rgba(5,135,240,0.18);
+}
+.btn:active {
+  transform: scale(0.97);
 }
 
-.btn-hover:active {
-  transform: scale(0.98);
+/* === Cards === */
+.card {
+  background: var(--color-neutral);
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+  padding: 2em 1.5em;
+  transition: box-shadow 0.25s, transform 0.22s;
+  will-change: transform;
+}
+.card:hover {
+  box-shadow: 0 12px 36px rgba(5,135,240,0.10);
+  transform: translateY(-6px) scale(1.02);
 }
 
-/* Animações para cards */
-.card-hover {
-  transition: all 0.3s ease-in-out;
-}
-
-.card-hover:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-}
-
-/* Acessibilidade - Focus states */
-.focus-visible:focus {
-  outline: 2px solid #0587F0;
+/* === Focus States === */
+.focus-visible:focus, .btn:focus-visible, .card:focus-visible {
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
-/* Responsividade - Breakpoints customizados */
+/* === Responsividade === */
+.text-responsive {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
 @media (max-width: 640px) {
   .text-responsive {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
+    font-size: 0.92rem;
+    line-height: 1.35rem;
+  }
+  .card {
+    padding: 1.2em 0.7em;
+  }
+  .btn {
+    padding: 0.65em 1.2em;
+    font-size: 0.98rem;
   }
 }
 
-@media (min-width: 768px) {
-  .text-responsive {
-    font-size: 1rem;
-    line-height: 1.5rem;
-  }
-}
-
-/* Animação de entrada para elementos */
+/* === Animações === */
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(32px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
-
 .animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out;
+  animation: fadeInUp 0.7s cubic-bezier(.4,0,.2,1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fadeIn 0.7s cubic-bezier(.4,0,.2,1);
 }
 
 /* Otimização para performance */
@@ -95,14 +152,15 @@ body {
   position: absolute;
   top: -40px;
   left: 6px;
-  background: #0587F0;
-  color: white;
-  padding: 8px;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 8px 16px;
   text-decoration: none;
-  border-radius: 4px;
+  border-radius: 6px;
   z-index: 1000;
+  font-weight: 600;
+  transition: top 0.2s;
 }
-
 .skip-link:focus {
   top: 6px;
 }

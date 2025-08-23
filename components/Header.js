@@ -1,40 +1,159 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, Platform } from 'react-native';
-import { useNavigation, useRoute } from '@react-navigation/native';
-import { motion, AnimatePresence } from 'framer-motion';
+import { View, Text, TouchableOpacity, Platform, StyleSheet } from 'react-native';
 
-const MotionView = motion(View);
-const MotionText = motion(Text);
-const MotionTouchableOpacity = motion(TouchableOpacity);
-
-// Skip link para acessibilidade
-const SkipLink = () => (
-  <TouchableOpacity 
-    className="skip-link"
-    onPress={() => {/* scroll to main content */}}
-    accessibilityLabel="Pular para conteúdo principal"
-  >
-    <Text className="text-neutral font-sora">Pular para conteúdo</Text>
-  </TouchableOpacity>
-);
-
-// Logo Component - Cubo geométrico
-const Logo = () => (
-  <MotionView 
-    initial={{ scale: 0 }}
-    animate={{ scale: 1 }}
-    transition={{ duration: 0.5, type: "spring" }}
-    className="flex-row items-center"
-  >
-    <View className="w-10 h-10 mr-3 relative">
-      {/* Cubo geométrico */}
-      <View className="absolute inset-0 bg-primary rounded-md transform rotate-12" />
-      <View className="absolute inset-1 bg-neutral rounded-sm" />
-      <View className="absolute inset-2 bg-primary rounded-sm" />
-    </View>
-    <Text className="text-2xl font-bold text-primary font-sora">MFE</Text>
-  </MotionView>
-);
+const styles = StyleSheet.create({
+  header: {
+    backgroundColor: '#FFFFFF',
+    // boxShadow removido (não suportado)
+    position: Platform.OS === 'web' ? 'sticky' : 'relative',
+    top: 0,
+    zIndex: 50,
+    // animation removido
+  },
+  container: {
+    maxWidth: 1280,
+    marginHorizontal: 'auto',
+    paddingHorizontal: 16,
+    width: '100%',
+  },
+  headerContent: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    height: 72,
+    paddingVertical: 8,
+  },
+  logo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    cursor: 'pointer',
+    userSelect: 'none',
+  },
+  logoIcon: {
+    width: 44,
+    height: 44,
+    marginRight: 12,
+    position: 'relative',
+  },
+  logoShape1: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: '#0587F0',
+    borderRadius: 8,
+    opacity: 0.85,
+    transform: [{ rotate: '12deg' }],
+    // boxShadow removido
+  },
+  logoShape2: {
+    position: 'absolute',
+    top: 6,
+    left: 6,
+    right: 6,
+    bottom: 6,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 4,
+    opacity: 0.95,
+  },
+  logoShape3: {
+    position: 'absolute',
+    top: 12,
+    left: 12,
+    right: 12,
+    bottom: 12,
+    backgroundColor: '#0587F0',
+    borderRadius: 2,
+    opacity: 0.7,
+  },
+  logoText: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#0587F0',
+    fontFamily: 'Sora',
+    letterSpacing: 1.2,
+    // textShadow removido
+  },
+  desktopMenu: {
+    flexDirection: 'row',
+    display: Platform.OS === 'web' ? 'flex' : 'none',
+    gap: 4,
+  },
+  menuItem: {
+    paddingHorizontal: 18,
+    paddingVertical: 10,
+    borderRadius: 10,
+    marginHorizontal: 2,
+    backgroundColor: 'transparent',
+    // transition removido
+    // outline removido
+  },
+  menuItemActive: {
+    backgroundColor: '#0587F0',
+    // boxShadow removido
+  },
+  menuItemText: {
+    fontFamily: 'Sora',
+    fontWeight: '500',
+    color: '#96A0AA',
+    fontSize: 17,
+    letterSpacing: 0.2,
+    // transition removido
+  },
+  menuItemTextActive: {
+    color: '#FFFFFF',
+  },
+  hamburger: {
+    display: Platform.OS === 'web' ? 'none' : 'flex',
+    padding: 10,
+    borderRadius: 8,
+    backgroundColor: '#E5F1FB',
+    // transition removido
+  },
+  hamburgerLine: {
+    width: 28,
+    height: 3,
+    backgroundColor: '#0587F0',
+    marginVertical: 3,
+    borderRadius: 2,
+  },
+  mobileMenu: {
+    position: 'absolute',
+    top: '100%',
+    left: 0,
+    right: 0,
+    backgroundColor: '#FFFFFF',
+    // boxShadow removido
+    borderTopWidth: 1,
+    borderTopColor: '#e5e7eb',
+    zIndex: 100,
+    // animation removido
+  },
+  mobileMenuItem: {
+    paddingHorizontal: 28,
+    paddingVertical: 18,
+    borderBottomWidth: 1,
+    borderBottomColor: '#f3f4f6',
+    backgroundColor: 'transparent',
+    // transition removido
+  },
+  mobileMenuItemActive: {
+    backgroundColor: '#E5F1FB',
+  },
+  mobileMenuItemText: {
+    fontFamily: 'Sora',
+    fontWeight: '500',
+    color: '#96A0AA',
+    fontSize: 18,
+    letterSpacing: 0.2,
+  },
+  mobileMenuItemTextActive: {
+    color: '#0587F0',
+    fontWeight: '700',
+  },
+});
 
 // Menu Items
 const menuItems = [
@@ -44,130 +163,110 @@ const menuItems = [
   { name: 'Contato', screen: 'Contato' },
 ];
 
-export default function Header() {
-  const navigation = useNavigation();
-  const route = useRoute();
+export default function Header({ navigation, currentScreen }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const isActive = (screen) => route.name === screen;
+  const isActive = (screen) => currentScreen === screen;
+
+  // Logo Component
+  const Logo = () => (
+    <View style={styles.logo} tabIndex={0} aria-label="MFE Pré Moldados" role="img">
+      <img
+        src={require('../assets/images/logo/Logo 2.png')}
+        alt="Logo MFE"
+        style={{ width: 72, height: 72, objectFit: 'contain', borderRadius: 12 }}
+      />
+    </View>
+  );
 
   // Desktop Menu
   const DesktopMenu = () => (
-    <MotionView 
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.6, delay: 0.2 }}
-      className="hidden md:flex flex-row space-x-8"
-    >
+    <View style={styles.desktopMenu}>
       {menuItems.map((item) => (
-        <MotionTouchableOpacity
+        <TouchableOpacity
           key={item.screen}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
           onPress={() => navigation.navigate(item.screen)}
-          className={`px-4 py-2 rounded-lg transition-all duration-200 focus-visible ${
-            isActive(item.screen) ? 'bg-primary' : 'hover:bg-gray-100'
-          }`}
+          style={[
+            styles.menuItem,
+            isActive(item.screen) && styles.menuItemActive
+          ]}
           accessibilityRole="button"
           accessibilityLabel={`Navegar para ${item.name}`}
           accessibilityState={{ selected: isActive(item.screen) }}
+          activeOpacity={0.85}
         >
           <Text 
-            className={`font-sora font-medium ${
-              isActive(item.screen) ? 'text-neutral' : 'text-secondary hover:text-primary'
-            }`}
+            style={[
+              styles.menuItemText,
+              isActive(item.screen) && styles.menuItemTextActive
+            ]}
           >
             {item.name}
           </Text>
-        </MotionTouchableOpacity>
+        </TouchableOpacity>
       ))}
-    </MotionView>
+    </View>
   );
 
   // Mobile Hamburger
   const HamburgerButton = () => (
-    <MotionTouchableOpacity
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.9 }}
+    <TouchableOpacity
       onPress={() => setIsMenuOpen(!isMenuOpen)}
-      className="md:hidden p-2 focus-visible"
+      style={styles.hamburger}
       accessibilityRole="button"
       accessibilityLabel={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
       accessibilityState={{ expanded: isMenuOpen }}
+      activeOpacity={0.8}
     >
-      <View className="space-y-1">
-        <View className={`w-6 h-0.5 bg-primary transition-all duration-300 ${isMenuOpen ? 'rotate-45 translate-y-1.5' : ''}`} />
-        <View className={`w-6 h-0.5 bg-primary transition-all duration-300 ${isMenuOpen ? 'opacity-0' : ''}`} />
-        <View className={`w-6 h-0.5 bg-primary transition-all duration-300 ${isMenuOpen ? '-rotate-45 -translate-y-1.5' : ''}`} />
-      </View>
-    </MotionTouchableOpacity>
+      <View style={styles.hamburgerLine} />
+      <View style={styles.hamburgerLine} />
+      <View style={styles.hamburgerLine} />
+    </TouchableOpacity>
   );
 
   // Mobile Menu
   const MobileMenu = () => (
-    <AnimatePresence>
-      {isMenuOpen && (
-        <MotionView
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: 'auto' }}
-          exit={{ opacity: 0, height: 0 }}
-          transition={{ duration: 0.3 }}
-          className="md:hidden absolute top-full left-0 right-0 bg-neutral shadow-lg border-t border-gray-200"
-        >
-          {menuItems.map((item, index) => (
-            <MotionView
-              key={item.screen}
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: index * 0.1 }}
+    isMenuOpen && (
+      <View style={styles.mobileMenu}>
+        {menuItems.map((item) => (
+          <TouchableOpacity
+            key={item.screen}
+            onPress={() => {
+              navigation.navigate(item.screen);
+              setIsMenuOpen(false);
+            }}
+            style={[
+              styles.mobileMenuItem,
+              isActive(item.screen) && styles.mobileMenuItemActive
+            ]}
+            accessibilityRole="button"
+            accessibilityLabel={`Navegar para ${item.name}`}
+            activeOpacity={0.85}
+          >
+            <Text 
+              style={[
+                styles.mobileMenuItemText,
+                isActive(item.screen) && styles.mobileMenuItemTextActive
+              ]}
             >
-              <MotionTouchableOpacity
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                onPress={() => {
-                  navigation.navigate(item.screen);
-                  setIsMenuOpen(false);
-                }}
-                className={`px-6 py-4 border-b border-gray-100 focus-visible ${
-                  isActive(item.screen) ? 'bg-blue-50' : ''
-                }`}
-                accessibilityRole="button"
-                accessibilityLabel={`Navegar para ${item.name}`}
-              >
-                <Text 
-                  className={`font-sora font-medium ${
-                    isActive(item.screen) ? 'text-primary' : 'text-secondary'
-                  }`}
-                >
-                  {item.name}
-                </Text>
-              </MotionTouchableOpacity>
-            </MotionView>
-          ))}
-        </MotionView>
-      )}
-    </AnimatePresence>
+              {item.name}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+    )
   );
 
   return (
-    <>
-      {Platform.OS === 'web' && <SkipLink />}
-      <MotionView
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className={`bg-neutral shadow-md relative ${Platform.OS === 'web' ? 'sticky top-0' : ''} z-50`}
-        role="banner"
-      >
-      <View className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <View className="flex-row justify-between items-center h-16">
+    <View style={styles.header} role="banner">
+      <View style={styles.container}>
+        <View style={styles.headerContent}>
           <Logo />
           <DesktopMenu />
           <HamburgerButton />
         </View>
       </View>
       <MobileMenu />
-    </MotionView>
-    </>
+    </View>
   );
 }

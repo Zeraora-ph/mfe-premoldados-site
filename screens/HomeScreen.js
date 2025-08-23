@@ -1,198 +1,123 @@
-import React, { useRef } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Dimensions } from 'react-native';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useNavigation } from '@react-navigation/native';
+import React from 'react';
 import Footer from '../components/Footer';
+import '../../mfe-premoldados-site/global-card-hover.css';
+// Card de produto elegante
+const productImages = [
+  require('../assets/images/produtos/Bloco 14.png'),
+  require('../assets/images/produtos/laje pre moldada.webp'),
+  require('../assets/images/produtos/Cobogó flor.png'),
+];
 
-const MotionView = motion(View);
-const MotionText = motion(Text);
-const MotionTouchableOpacity = motion(TouchableOpacity);
-
-const { width } = Dimensions.get('window');
-
-// Componente de overlay geométrico
-const GeometricOverlay = () => {
-  const scrollRef = useRef(null);
-  const { scrollY } = useScroll({ container: scrollRef });
-  const y1 = useTransform(scrollY, [0, 300], [0, -50]);
-  const y2 = useTransform(scrollY, [0, 300], [0, -30]);
-  const rotate = useTransform(scrollY, [0, 300], [0, 10]);
-
+const ProductCard = ({ title, description, navigation, width, image }) => {
   return (
-    <View className="absolute inset-0 overflow-hidden">
-      <MotionView 
-        style={{ y: y1, rotate }}
-        className="absolute -top-20 -right-20 w-40 h-40 bg-primary opacity-10 rounded-3xl transform rotate-45"
-      />
-      <MotionView 
-        style={{ y: y2 }}
-        className="absolute top-32 -left-16 w-32 h-32 bg-primary opacity-5 rounded-2xl transform -rotate-12"
-      />
-      <MotionView 
-        style={{ y: y1 }}
-        className="absolute bottom-20 right-10 w-24 h-24 bg-primary opacity-8 rounded-xl transform rotate-12"
-      />
-    </View>
+    <div className="card-hover" onClick={() => navigation.navigate('Catalogo')} style={{ minWidth: width > 768 ? 320 : width - 60, maxWidth: 340, margin: 10, marginBottom: 20, borderRadius: 18, background: '#fff', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', border: '1px solid #f3f4f6', boxSizing: 'border-box' }}>
+      <div style={{ height: 140, backgroundColor: '#ffffff', borderRadius: 10, marginBottom: 18, display: 'flex', justifyContent: 'center', alignItems: 'center', overflow: 'hidden' }}>
+        {image ? (
+          <img src={image} style={{ width: 110, height: 110, objectFit: 'contain', borderRadius: 10 }} alt={title} />
+        ) : (
+          <div style={{ width: 110, height: 110, backgroundColor: '#e5e7eb', borderRadius: 10 }} />
+        )}
+      </div>
+      <div style={{ fontSize: 22, fontWeight: 'bold', color: '#0587F0', marginBottom: 8, fontFamily: 'Sora', letterSpacing: 0.2 }}>{title}</div>
+      <div className="card-details" style={{ color: '#96A0AA', marginBottom: 18, fontFamily: 'Sora', fontSize: 15, lineHeight: '22px' }}>{description}</div>
+      <div className="card-extra">Saiba mais detalhes no catálogo</div>
+      <button style={{ backgroundColor: '#0587F0', borderRadius: 8, padding: '12px 28px', alignSelf: 'flex-start', color: '#fff', fontWeight: 'bold', fontSize: 16, border: 'none', marginTop: 10 }}>Ver Detalhes</button>
+    </div>
   );
 };
+// ...existing code...
+// HomeScreen principal (web)
+const produtos = [
+  {
+    title: 'Bloco de Vedação',
+    description: 'Resistência e praticidade para suas paredes com acabamento perfeito'
+  },
+  {
+    title: 'Laje Pré-Moldada',
+    description: 'Rapidez e praticidade na construção, com alta resistência e fácil instalação.'
+  },
+  {
+    title: 'Cobogó',
+    description: 'Design e ventilação para ambientes internos e externos, com toque arquitetônico.'
+  }
+];
 
-// Card de produto
-const ProductCard = ({ title, description, delay }) => {
-  const navigation = useNavigation();
-  
+const HomeScreen = ({ navigation }) => {
+  const width = window.innerWidth;
   return (
-    <MotionView
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay, type: "spring" }}
-      className="bg-neutral rounded-xl shadow-lg p-6 mx-2 mb-4 border border-gray-100"
-      style={{ minWidth: width > 768 ? 300 : width - 80 }}
-    >
-      <View className="h-32 bg-gray-100 rounded-lg mb-4 justify-center items-center">
-        <View className="w-16 h-16 bg-primary opacity-20 rounded-lg" />
-      </View>
-      <Text className="text-xl font-bold text-primary mb-2 font-sora">{title}</Text>
-      <Text className="text-secondary mb-4 font-sora text-sm leading-relaxed">{description}</Text>
-      <MotionTouchableOpacity
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onPress={() => navigation.navigate('Catalogo')}
-        className="bg-primary px-4 py-2 rounded-lg focus-visible"
-        accessibilityRole="button"
-        accessibilityLabel={`Ver detalhes do produto ${title}`}
-      >
-        <Text className="text-neutral font-bold text-center font-sora">Ver Detalhes</Text>
-      </MotionTouchableOpacity>
-    </MotionView>
-  );
-};
-
-export default function HomeScreen() {
-  const navigation = useNavigation();
-  const scrollRef = useRef(null);
-  const { scrollY } = useScroll({ container: scrollRef });
-  const heroY = useTransform(scrollY, [0, 300], [0, -100]);
-
-  const produtos = [
-    {
-      title: "Piso Grama",
-      description: "Peças vazadas ideais para estacionamentos e áreas verdes, permitindo drenagem natural."
-    },
-    {
-      title: "Laje Pré-Moldada",
-      description: "Estruturas resistentes e duráveis para construção civil com instalação rápida."
-    },
-    {
-      title: "Cobogó",
-      description: "Elementos vazados decorativos que combinam funcionalidade e design moderno."
-    }
-  ];
-
-  return (
-    <ScrollView ref={scrollRef} className="flex-1 bg-neutral" showsVerticalScrollIndicator={false}>
-      {/* Hero Section */}
-      <MotionView 
-        style={{ y: heroY }}
-        className="relative min-h-screen justify-center items-center px-6"
-      >
-        <GeometricOverlay />
-        
-        <MotionView
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, type: "spring", bounce: 0.4 }}
-          className="z-10 items-center"
-        >
-          <MotionText 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.8, type: "spring" }}
-            className="text-4xl md:text-7xl font-bold text-primary text-center mb-6 font-sora leading-tight"
-          >
-            Solidez e Inovação{"\n"}em Pré-Moldados
-          </MotionText>
-          
-          <MotionText 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.6 }}
-            className="text-lg md:text-2xl text-secondary text-center max-w-3xl mb-8 font-sora leading-relaxed"
-          >
+    <div style={{ width: '100%', minHeight: '100vh', position: 'relative', background: '#f9fafb' }}>
+      <div style={{ position: 'relative', minHeight: '100vh', width: '100%' }}>
+        <div style={{ zIndex: 10, position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 64 }}>
+          <div style={{ fontSize: width > 768 ? 56 : 32, fontWeight: 'bold', color: '#0587F0', textAlign: 'center', marginBottom: 24, fontFamily: 'Sora', lineHeight: width > 768 ? '64px' : '40px' }}>
+            Solidez e Inovação<br />em Pré-Moldados
+          </div>
+          <div style={{ fontSize: width > 768 ? 24 : 18, color: '#96A0AA', textAlign: 'center', maxWidth: 600, marginBottom: 32, fontFamily: 'Sora', lineHeight: width > 768 ? '32px' : '24px' }}>
             Transformamos concreto em soluções inteligentes para sua construção
-          </MotionText>
-          
-          <MotionTouchableOpacity
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.9, type: "spring" }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onPress={() => navigation.navigate('Catalogo')}
-            className="bg-primary px-8 py-4 rounded-xl shadow-lg focus-visible"
-            accessibilityRole="button"
-            accessibilityLabel="Explorar catálogo de produtos"
+          </div>
+          <button
+            onClick={() => navigation.navigate('Catalogo')}
+            style={{
+              backgroundColor: '#0587F0',
+              padding: '16px 32px',
+              borderRadius: 12,
+              color: '#fff',
+              fontWeight: 'bold',
+              fontSize: 18,
+              fontFamily: 'Sora',
+              border: 'none',
+              boxShadow: '0 4px 16px rgba(0,0,0,0.08)',
+              marginBottom: 24,
+              cursor: 'pointer'
+            }}
           >
-            <Text className="text-neutral font-bold text-lg font-sora">Explorar Catálogo</Text>
-          </MotionTouchableOpacity>
-        </MotionView>
-      </MotionView>
+            Explorar Catálogo
+          </button>
+        </div>
 
       {/* Produtos em Destaque */}
-      <MotionView 
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        className="py-16 px-6"
-      >
-        <MotionText 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-3xl md:text-5xl font-bold text-primary text-center mb-4 font-sora"
-        >
+      <div style={{ padding: '64px 24px', maxWidth: 1400, margin: '0 auto' }}>
+        <div style={{ fontSize: width > 768 ? 40 : 28, fontWeight: 'bold', color: '#0587F0', textAlign: 'center', marginBottom: 16, fontFamily: 'Sora' }}>
           Produtos em Destaque
-        </MotionText>
-        
-        <MotionText 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-secondary text-center mb-12 font-sora text-lg"
-        >
+        </div>
+        <div style={{ color: '#96A0AA', textAlign: 'center', marginBottom: 48, fontFamily: 'Sora', fontSize: 18 }}>
           Conheça nossas principais soluções
-        </MotionText>
-
-        <View className="flex-row flex-wrap justify-center max-w-6xl mx-auto">
+        </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', maxWidth: 1200, margin: '0 auto' }}>
           {produtos.map((produto, index) => (
-            <ProductCard 
+            <ProductCard
               key={index}
               title={produto.title}
               description={produto.description}
-              delay={index * 0.2}
+              navigation={navigation}
+              width={width}
+              image={productImages[index]}
             />
           ))}
-        </View>
-
-        <MotionView
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="items-center mt-12"
-        >
-          <MotionTouchableOpacity
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onPress={() => navigation.navigate('Catalogo')}
-            className="bg-primary px-8 py-4 rounded-xl shadow-lg focus-visible"
-            accessibilityRole="button"
-            accessibilityLabel="Ver catálogo completo de produtos"
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'center', marginTop: 48 }}>
+          <button
+            onClick={() => navigation.navigate('Catalogo')}
+            style={{
+              backgroundColor: '#0587F0',
+              padding: '16px 32px',
+              borderRadius: 12,
+              color: '#fff',
+              fontWeight: 'bold',
+              fontSize: 18,
+              fontFamily: 'Sora',
+              border: 'none',
+              boxShadow: '0 4px 16px rgba(0,0,0,0.08)',
+              cursor: 'pointer'
+            }}
           >
-            <Text className="text-neutral font-bold text-lg font-sora">Ver Catálogo Completo</Text>
-          </MotionTouchableOpacity>
-        </MotionView>
-      </MotionView>
-      
-      <Footer />
-    </ScrollView>
+            Ver Catálogo Completo
+          </button>
+        </div>
+      </div>
+      <Footer navigation={navigation} />
+      </div>
+    </div>
   );
-}
+};
+
+export default HomeScreen;

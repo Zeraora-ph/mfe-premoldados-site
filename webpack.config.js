@@ -1,13 +1,13 @@
 const createExpoWebpackConfigAsync = require('@expo/webpack-config');
 
 module.exports = async function (env, argv) {
-  const config = await createExpoWebpackConfigAsync(env, argv);
+  const config = await createExpoWebpackConfigAsync({
+    ...env,
+    mode: (argv && argv.mode) || 'development',
+    babel: {
+      dangerouslyAddModulePathsToTranspile: ['@react-navigation']
+    }
+  }, argv);
   
-  // Customize the config before returning it.
-  config.module.rules.push({
-    test: /\.css$/,
-    use: ['style-loader', 'css-loader', 'postcss-loader'],
-  });
-
   return config;
 };

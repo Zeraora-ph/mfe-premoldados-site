@@ -36,8 +36,4 @@ module.exports = {
     },
   },
   plugins: [],
-  // Otimizações para produção
-  future: {
-    hoverOnlyWhenSupported: true,
-  },
 }
