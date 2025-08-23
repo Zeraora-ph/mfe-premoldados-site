@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, Linking } from 'react-native';
 
 // Logo do Footer
@@ -86,15 +86,29 @@ export default function Footer({ navigation }) {
     { name: 'Decorativos', screen: 'Catalogo' }
   ];
 
-  // Responsividade: coluna no mobile, row no desktop
-  const isMobile = typeof window !== 'undefined' && window.innerWidth <= 700;
+
+  // Responsividade real: hook para detectar largura da tela
+  const [isMobile, setIsMobile] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return window.innerWidth <= 700;
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    function handleResize() {
+      setIsMobile(window.innerWidth <= 700);
+    }
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   return (
     <View style={{
       backgroundColor: 'var(--color-gray-100)',
-      paddingTop: 48,
-      paddingBottom: 24,
-      paddingHorizontal: 24,
+      paddingTop: isMobile ? 32 : 48,
+      paddingBottom: isMobile ? 16 : 24,
+      paddingHorizontal: isMobile ? 8 : 24,
       width: '100%',
       animationName: 'fadeIn',
       animationDuration: '0.7s',
@@ -110,13 +124,14 @@ export default function Footer({ navigation }) {
           flexDirection: isMobile ? 'column' : 'row',
           alignItems: isMobile ? 'center' : 'flex-start',
           justifyContent: isMobile ? 'center' : 'space-between',
-          marginBottom: 32,
-          gap: isMobile ? 32 : 64,
+          marginBottom: isMobile ? 16 : 32,
+          gap: isMobile ? 24 : 64,
           flexWrap: 'wrap',
-          textAlign: isMobile ? 'center' : 'left'
+          textAlign: isMobile ? 'center' : 'left',
+          width: '100%'
         }}>
           {/* Logo e descrição */}
-          <View style={{ minWidth: 220, maxWidth: 400, flex: 1, alignItems: isMobile ? 'center' : 'flex-start', marginBottom: isMobile ? 24 : 0 }}>
+          <View style={{ minWidth: isMobile ? 0 : 220, maxWidth: 400, flex: 1, alignItems: isMobile ? 'center' : 'flex-start', marginBottom: isMobile ? 20 : 0, width: isMobile ? '100%' : undefined }}>
             <FooterLogo />
             <Text style={{
               color: 'var(--color-secondary)',
@@ -134,13 +149,14 @@ export default function Footer({ navigation }) {
           {/* Colunas de links */}
           <View style={{
             flexDirection: isMobile ? 'column' : 'row',
-            gap: isMobile ? 12 : 80,
+            gap: isMobile ? 8 : 80,
             flex: 2,
             justifyContent: isMobile ? 'center' : 'flex-end',
             alignItems: isMobile ? 'center' : 'flex-start',
             flexWrap: 'wrap',
-            minWidth: 220,
-            marginTop: isMobile ? 16 : 0
+            minWidth: isMobile ? 0 : 220,
+            marginTop: isMobile ? 12 : 0,
+            width: isMobile ? '100%' : undefined
           }}>
             <LinkSection title="Navegação" links={navegacaoLinks} navigation={navigation} />
             <LinkSection title="Produtos" links={produtoLinks} navigation={navigation} />
