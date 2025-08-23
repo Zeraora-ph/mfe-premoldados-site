@@ -26,7 +26,7 @@ const ProductCard = ({ title, description, navigation, width, image }) => {
   );
 };
 // ...existing code...
-// HomeScreen principal (web)
+// InícioScreen principal (web)
 const produtos = [
   {
     title: 'Bloco de Vedação',

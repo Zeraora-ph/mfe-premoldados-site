@@ -22,7 +22,7 @@ Aplicação React Native com Expo configurada para web usando React Native Web.
 
 ```
 ├── screens/
-│   ├── HomeScreen.js
+│   ├── HomeScreen.js (agora Início)
 │   ├── SobreScreen.js
 │   ├── CatalogoScreen.js
 │   └── ContatoScreen.js

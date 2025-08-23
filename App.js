@@ -16,11 +16,11 @@ import ContatoScreen from './screens/ContatoScreen';
 import Header from './components/Header';
 
 export default function App() {
-  const [currentScreen, setCurrentScreen] = useState('Home');
+  const [currentScreen, setCurrentScreen] = useState('Início');
 
   const renderScreen = () => {
     switch (currentScreen) {
-      case 'Home':
+      case 'Início':
         return <HomeScreen navigation={{ navigate: setCurrentScreen }} />;
       case 'Sobre':
         return <SobreScreen navigation={{ navigate: setCurrentScreen }} />;
@@ -29,7 +29,7 @@ export default function App() {
       case 'Contato':
         return <ContatoScreen navigation={{ navigate: setCurrentScreen }} />;
       default:
-        return <HomeScreen navigation={{ navigate: setCurrentScreen }} />;
+  return <HomeScreen navigation={{ navigate: setCurrentScreen }} />;
     }
   };
 

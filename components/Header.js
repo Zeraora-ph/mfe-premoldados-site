@@ -4,9 +4,11 @@ import { View, Text, TouchableOpacity, Platform, StyleSheet } from 'react-native
 const styles = StyleSheet.create({
   header: {
     backgroundColor: '#FFFFFF',
+    // boxShadow removido (não suportado)
     position: Platform.OS === 'web' ? 'sticky' : 'relative',
     top: 0,
     zIndex: 50,
+    // animation removido
   },
   container: {
     maxWidth: 1280,
@@ -27,7 +29,6 @@ const styles = StyleSheet.create({
     gap: 8,
     cursor: 'pointer',
     userSelect: 'none',
-    marginRight: 12,
   },
   logoIcon: {
     width: 44,
@@ -77,11 +78,8 @@ const styles = StyleSheet.create({
   },
   desktopMenu: {
     flexDirection: 'row',
+    display: Platform.OS === 'web' && window.innerWidth > 900 ? 'flex' : 'none',
     gap: 4,
-    // Esconde no mobile via media query
-  },
-  mobileMenuWrapper: {
-    display: 'none',
   },
   menuItem: {
     paddingHorizontal: 18,
@@ -108,11 +106,12 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   hamburger: {
+    display: Platform.OS === 'web' && window.innerWidth <= 900 ? 'flex' : 'none',
     padding: 10,
     borderRadius: 8,
     backgroundColor: '#E5F1FB',
     marginLeft: 12,
-    display: 'none',
+    // transition removido
   },
   hamburgerLine: {
     width: 28,
@@ -127,10 +126,11 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     backgroundColor: '#FFFFFF',
+    // boxShadow removido
     borderTopWidth: 1,
     borderTopColor: '#e5e7eb',
     zIndex: 100,
-    display: 'none',
+    // animation removido
   },
   mobileMenuItem: {
     paddingHorizontal: 28,
@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
 
 // Menu Items
 const menuItems = [
-  { name: 'Home', screen: 'Home' },
+  { name: 'Inicio', screen: 'Inicio' },
   { name: 'Sobre', screen: 'Sobre' },
   { name: 'Catálogo', screen: 'Catalogo' },
   { name: 'Contato', screen: 'Contato' },
@@ -258,21 +258,12 @@ export default function Header({ navigation, currentScreen }) {
     )
   );
 
-  // Responsividade real via CSS media queries
+  // Responsividade: força re-render ao redimensionar
+  const [, setWindowWidth] = useState(window.innerWidth);
   React.useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const style = document.createElement('style');
-      style.innerHTML = `
-        @media (max-width: 900px) {
-          .desktop-menu { display: none !important; }
-          .hamburger-btn { display: flex !important; }
-          .mobile-menu-wrapper { display: block !important; position: relative; }
-          .mobile-menu { display: block !important; }
-        }
-      `;
-      document.head.appendChild(style);
-      return () => { document.head.removeChild(style); };
-    }
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   return (
@@ -280,17 +271,11 @@ export default function Header({ navigation, currentScreen }) {
       <View style={styles.container}>
         <View style={styles.headerContent}>
           <Logo />
-          <View className="desktop-menu"><DesktopMenu /></View>
-          <TouchableOpacity className="hamburger-btn" onPress={() => setIsMenuOpen(!isMenuOpen)} style={styles.hamburger} accessibilityRole="button" accessibilityLabel={isMenuOpen ? 'Fechar menu' : 'Abrir menu'} accessibilityState={{ expanded: isMenuOpen }} activeOpacity={0.8}>
-            <View style={styles.hamburgerLine} />
-            <View style={styles.hamburgerLine} />
-            <View style={styles.hamburgerLine} />
-          </TouchableOpacity>
+          <DesktopMenu />
+          <HamburgerButton />
         </View>
       </View>
-      <View className="mobile-menu-wrapper" style={styles.mobileMenuWrapper}>
-        {isMenuOpen && <View className="mobile-menu" style={styles.mobileMenu}><MobileMenu /></View>}
-      </View>
+      <MobileMenu />
     </View>
   );
 }

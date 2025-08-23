@@ -67,7 +67,7 @@ const LinkSection = ({ title, links, navigation }) => {
 
 export default function Footer({ navigation }) {
   const navegacaoLinks = [
-    { name: 'Home', screen: 'Home' },
+    { name: 'Início', screen: 'Início' },
     { name: 'Sobre', screen: 'Sobre' },
     { name: 'Catálogo', screen: 'Catalogo' },
     { name: 'Contato', screen: 'Contato' }
@@ -86,20 +86,8 @@ export default function Footer({ navigation }) {
     { name: 'Decorativos', screen: 'Catalogo' }
   ];
 
-  React.useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const style = document.createElement('style');
-      style.innerHTML = `
-        @media (max-width: 700px) {
-          .footer-main-row { flex-direction: column !important; align-items: center !important; text-align: center !important; gap: 32px !important; }
-          .footer-links-row { flex-direction: column !important; align-items: center !important; gap: 12px !important; margin-top: 16px !important; }
-          .footer-logo-desc { align-items: center !important; margin-bottom: 24px !important; }
-        }
-      `;
-      document.head.appendChild(style);
-      return () => { document.head.removeChild(style); };
-    }
-  }, []);
+  // Responsividade: coluna no mobile, row no desktop
+  const isMobile = typeof window !== 'undefined' && window.innerWidth <= 700;
 
   return (
     <View style={{
@@ -117,18 +105,18 @@ export default function Footer({ navigation }) {
         alignSelf: 'center',
         width: '100%'
       }}>
-        {/* Conteúdo principal do footer - responsivo real */}
-        <View className="footer-main-row" style={{
-          flexDirection: 'row',
-          alignItems: 'flex-start',
-          justifyContent: 'space-between',
+        {/* Conteúdo principal do footer - responsivo */}
+        <View style={{
+          flexDirection: isMobile ? 'column' : 'row',
+          alignItems: isMobile ? 'center' : 'flex-start',
+          justifyContent: isMobile ? 'center' : 'space-between',
           marginBottom: 32,
-          gap: 64,
+          gap: isMobile ? 32 : 64,
           flexWrap: 'wrap',
-          textAlign: 'left'
+          textAlign: isMobile ? 'center' : 'left'
         }}>
           {/* Logo e descrição */}
-          <View className="footer-logo-desc" style={{ minWidth: 220, maxWidth: 400, flex: 1, alignItems: 'flex-start', marginBottom: 0 }}>
+          <View style={{ minWidth: 220, maxWidth: 400, flex: 1, alignItems: isMobile ? 'center' : 'flex-start', marginBottom: isMobile ? 24 : 0 }}>
             <FooterLogo />
             <Text style={{
               color: 'var(--color-secondary)',
@@ -136,7 +124,7 @@ export default function Footer({ navigation }) {
               lineHeight: 24,
               fontSize: 15,
               marginBottom: 0,
-              textAlign: 'left'
+              textAlign: isMobile ? 'center' : 'left'
             }}>
               Solidez, eficiência e confiabilidade na construção civil.{"\n"}
               Especializada em concreto pré-moldado.
@@ -144,15 +132,15 @@ export default function Footer({ navigation }) {
           </View>
 
           {/* Colunas de links */}
-          <View className="footer-links-row" style={{
-            flexDirection: 'row',
-            gap: 80,
+          <View style={{
+            flexDirection: isMobile ? 'column' : 'row',
+            gap: isMobile ? 12 : 80,
             flex: 2,
-            justifyContent: 'flex-end',
-            alignItems: 'flex-start',
+            justifyContent: isMobile ? 'center' : 'flex-end',
+            alignItems: isMobile ? 'center' : 'flex-start',
             flexWrap: 'wrap',
             minWidth: 220,
-            marginTop: 0
+            marginTop: isMobile ? 16 : 0
           }}>
             <LinkSection title="Navegação" links={navegacaoLinks} navigation={navigation} />
             <LinkSection title="Produtos" links={produtoLinks} navigation={navigation} />

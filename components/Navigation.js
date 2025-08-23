@@ -7,7 +7,7 @@ export default function Navigation() {
   const route = useRoute();
 
   const navItems = [
-    { name: 'Home', screen: 'Home' },
+  { name: 'Início', screen: 'Início' },
     { name: 'Sobre', screen: 'Sobre' },
     { name: 'Catálogo', screen: 'Catalogo' },
     { name: 'Contato', screen: 'Contato' },

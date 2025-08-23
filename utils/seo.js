@@ -35,7 +35,7 @@ export const updateSEO = (title, description, keywords = '') => {
 
 // Meta tags por página
 export const pageSEO = {
-  Home: {
+  Início: {
     title: 'Início',
     description: 'MFE Pré Moldados - Solidez e inovação em concreto pré-moldado. Especializada em lajes, blocos e soluções para construção civil em Xerém/RJ.',
     keywords: 'pré-moldados, concreto, construção civil, lajes, blocos, Xerém, Rio de Janeiro'

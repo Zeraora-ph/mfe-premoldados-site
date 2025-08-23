@@ -96,7 +96,7 @@ import { pageVariants, buttonVariants } from './components/GlobalAnimations';
 import { updateSEO, pageSEO } from './utils/seo';
 
 useEffect(() => {
-  updateSEO(pageSEO.Home.title, pageSEO.Home.description);
+  updateSEO(pageSEO.Início.title, pageSEO.Início.description);
 }, []);
 ```
 
