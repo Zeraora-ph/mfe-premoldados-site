@@ -8,8 +8,78 @@
     <!-- Fonte Sora -->
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
+      :root {
+        --color-primary: #0587F0;
+        --color-secondary: #96A0AA;
+        --color-neutral: #FFFFFF;
+        --color-gray-100: #f3f4f6;
+        --color-gray-200: #e5e7eb;
+        --color-bloco: #8B8B8B;
+        --color-bloco-dark: #374151;
+        --color-piso: #4A5D23;
+        --color-laje: #6B7280;
+        --color-decorativo: #0587F0;
+        --color-urbano: #9CA3AF;
+        --color-drenagem: #B6E0FE;
+        --color-estrutural: #4B5563;
+        --color-muro: #D1D5DB;
+      }
       body {
         font-family: 'Sora', system-ui, sans-serif !important;
+        background: var(--color-neutral);
+        color: var(--color-secondary);
+        margin: 0;
+        padding: 0;
+        scroll-behavior: smooth;
+        min-height: 100vh;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+      * {
+        box-sizing: border-box;
+        font-family: 'Sora', system-ui, sans-serif;
+      }
+      .btn {
+        background: var(--color-primary);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 0.75em 2em;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 0.18s cubic-bezier(.4,0,.2,1), box-shadow 0.18s cubic-bezier(.4,0,.2,1), background 0.18s;
+      }
+      .card-hover {
+        transition: box-shadow 0.35s cubic-bezier(.4,0,.2,1), transform 0.35s cubic-bezier(.4,0,.2,1);
+        box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+        transform: scale(1);
+        padding: 28px 22px 28px 22px;
+      }
+      .card-hover:hover {
+        box-shadow: 0 8px 32px rgba(5,135,240,0.18);
+        transform: scale(1.04);
+        z-index: 2;
+      }
+      .card-hover .card-details {
+        max-height: 40px;
+        opacity: 0.7;
+        overflow: hidden;
+        transition: opacity 0.3s, max-height 0.4s;
+      }
+      .card-hover:hover .card-details {
+        max-height: 120px;
+        opacity: 1;
+      }
+      .card-hover .card-extra {
+        display: none;
+      }
+      .card-hover:hover .card-extra {
+        display: block;
+        color: #0587F0;
+        font-size: 14px;
+        margin-top: 4px;
+        margin-bottom: 8px;
       }
     </style>
   </head>
