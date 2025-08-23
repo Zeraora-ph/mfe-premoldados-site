@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
   },
   desktopMenu: {
     flexDirection: 'row',
-    display: Platform.OS === 'web' ? 'flex' : 'none',
+    display: Platform.OS === 'web' && window.innerWidth > 900 ? 'flex' : 'none',
     gap: 4,
   },
   menuItem: {
@@ -106,10 +106,11 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   hamburger: {
-    display: Platform.OS === 'web' ? 'none' : 'flex',
+    display: Platform.OS === 'web' && window.innerWidth <= 900 ? 'flex' : 'none',
     padding: 10,
     borderRadius: 8,
     backgroundColor: '#E5F1FB',
+    marginLeft: 12,
     // transition removido
   },
   hamburgerLine: {
@@ -174,7 +175,7 @@ export default function Header({ navigation, currentScreen }) {
       <img
         src={require('../assets/images/logo/Logo 2.png')}
         alt="Logo MFE"
-        style={{ width: 72, height: 72, objectFit: 'contain', borderRadius: 12 }}
+        style={{ width: 72, height: 72, objectFit: 'contain', borderRadius: 12, marginRight: 16 }}
       />
     </View>
   );
@@ -256,6 +257,14 @@ export default function Header({ navigation, currentScreen }) {
       </View>
     )
   );
+
+  // Responsividade: força re-render ao redimensionar
+  const [, setWindowWidth] = useState(window.innerWidth);
+  React.useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   return (
     <View style={styles.header} role="banner">

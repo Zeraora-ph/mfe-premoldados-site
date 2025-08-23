@@ -86,6 +86,9 @@ export default function Footer({ navigation }) {
     { name: 'Decorativos', screen: 'Catalogo' }
   ];
 
+  // Responsividade: coluna no mobile, row no desktop
+  const isMobile = typeof window !== 'undefined' && window.innerWidth <= 700;
+
   return (
     <View style={{
       backgroundColor: 'var(--color-gray-100)',
@@ -102,39 +105,42 @@ export default function Footer({ navigation }) {
         alignSelf: 'center',
         width: '100%'
       }}>
-        {/* Conteúdo principal do footer - layout row */}
+        {/* Conteúdo principal do footer - responsivo */}
         <View style={{
-          flexDirection: 'row',
-          alignItems: 'flex-start',
-          justifyContent: 'space-between',
+          flexDirection: isMobile ? 'column' : 'row',
+          alignItems: isMobile ? 'center' : 'flex-start',
+          justifyContent: isMobile ? 'center' : 'space-between',
           marginBottom: 32,
-          gap: 64,
-          flexWrap: 'wrap'
+          gap: isMobile ? 32 : 64,
+          flexWrap: 'wrap',
+          textAlign: isMobile ? 'center' : 'left'
         }}>
-          {/* Logo e descrição à esquerda */}
-          <View style={{ minWidth: 320, maxWidth: 400, flex: 1 }}>
+          {/* Logo e descrição */}
+          <View style={{ minWidth: 220, maxWidth: 400, flex: 1, alignItems: isMobile ? 'center' : 'flex-start', marginBottom: isMobile ? 24 : 0 }}>
             <FooterLogo />
             <Text style={{
               color: 'var(--color-secondary)',
               fontFamily: 'Sora',
               lineHeight: 24,
               fontSize: 15,
-              marginBottom: 0
+              marginBottom: 0,
+              textAlign: isMobile ? 'center' : 'left'
             }}>
-              Solidez, eficiência e confiabilidade na construção civil.<br />
+              Solidez, eficiência e confiabilidade na construção civil.{"\n"}
               Especializada em concreto pré-moldado.
             </Text>
           </View>
 
-          {/* Colunas de links à direita */}
+          {/* Colunas de links */}
           <View style={{
-            flexDirection: 'row',
-            gap: 80,
+            flexDirection: isMobile ? 'column' : 'row',
+            gap: isMobile ? 12 : 80,
             flex: 2,
-            justifyContent: 'flex-end',
-            alignItems: 'flex-start',
+            justifyContent: isMobile ? 'center' : 'flex-end',
+            alignItems: isMobile ? 'center' : 'flex-start',
             flexWrap: 'wrap',
-            minWidth: 320
+            minWidth: 220,
+            marginTop: isMobile ? 16 : 0
           }}>
             <LinkSection title="Navegação" links={navegacaoLinks} navigation={navigation} />
             <LinkSection title="Produtos" links={produtoLinks} navigation={navigation} />
