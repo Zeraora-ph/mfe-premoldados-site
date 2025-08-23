@@ -1,6 +1,6 @@
 import React from 'react';
 import Footer from '../components/Footer';
-import '../../mfe-premoldados-site/global-card-hover.css';
+// ...existing code...
 // Card de produto elegante
 const productImages = [
   require('../assets/images/produtos/Bloco 14.png'),
